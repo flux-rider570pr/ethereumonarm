@@ -1,8 +1,9 @@
-About Kintsugi Raspberry Pi 4 image
+About Kiln Raspberry Pi 4 image
 ===================================
 
-Kintsugi network is a public testnet for the upcoming Ethereum upgrade 
-to Proof of Stake called **The Merge**.
+The Kiln network is a public testnet for the upcoming Ethereum upgrade 
+to Proof of Stake called **The Merge**. It will be (most probably) the last 
+public testnet before the merge.
 
 This is a **Plug and Play** image for the **Raspberry Pi 4** that sets up and 
 installs all the software to test Execution Layer and Consensus Layer clients 
@@ -16,18 +17,18 @@ Amazon ARM AWS AMI Image
 ========================
 
 If you don't have a Raspberry Pi 4 but you have an **AWS account** (or you are willing to open one), 
-we've built a public **ARM AMI image** so you can run a **Kintsugi Ethereum node and try the testnet**.
+we've built a public **ARM AMI image** so you can run a **Kiln Ethereum node and try the testnet**.
 
 .. warning::
   The image only works with an ARM64 architecture.
 
 This AMI **contains exactly the same software and configuration that the Raspberry Pi 4** one so the 
-instructions are the same for both except from the installation process (Flashing the MicroSD for 
+instructions are the same for both except the installation process (Flashing the MicroSD for 
 the Raspberry and launching the AMI from the AWS console).
 
 .. tip::
 
-  As these images are intended for testing, we recommend picking up an **AWS spot instance** as prices 
+  As these images are intended for testing, we recommend picking up an **AWS spot instance** because prices 
   are up to 90% lower than the On-Demand one. See more info here:
 
   `AWS spot instances`_
@@ -61,9 +62,9 @@ Download and Install
 
 Download the image here:
 
-ethonarm_kintsugi_22.01.00.img.zip_
+ethonarm_kiln_22.01.00.img.zip_
 
-.. _ethonarm_kintsugi_22.01.00.img.zip: https://www.ethereumonarm.com/downloads/ethonarm_kintsugi_22.01.00.img
+.. _ethonarm_kiln_22.01.00.img.zip: https://www.ethereumonarm.com/downloads/ethonarm_kiln_22.01.00.img
 
 You can verify the file with the following ``SHA256`` Hash:
 
@@ -73,11 +74,11 @@ By running:
 
 .. prompt:: bash $
 
-  sha256sum ethonarm_kintsugi_22.01.00.img.zip
+  sha256sum ethonarm_kiln_22.01.00.img.zip
 
 Flash 
 -----
-
+,
 Insert the microSD in your Desktop / Laptop and flash the image.
 
 .. note::
@@ -89,7 +90,7 @@ Insert the microSD in your Desktop / Laptop and flash the image.
 Open a terminal and check your MicroSD device name running:
 
 .. prompt:: bash $
-
+fs 
    sudo fdisk -l
 
 You should see a device named ``mmcblk0`` or ``sd(x)``.
@@ -102,8 +103,8 @@ Unzip and flash the image:
 
 .. prompt:: bash $
 
-   unzip ethonarm_kintsugi_22.01.00.img.zip
-   sudo dd bs=1M if=ethonarm_kintsugi_22.01.00.img of=/dev/mmcblk0 conv=fdatasync status=progress
+   unzip ethonarm_kiln_22.01.00.img.zip
+   sudo dd bs=1M if=ethonarm_kiln_22.01.00.img of=/dev/mmcblk0 conv=fdatasync status=progress
 
 Insert MicroSD
 --------------
@@ -185,7 +186,7 @@ a Validator.
 
 This is the software included:
 
-.. csv-table:: Kintsugi Supported Clients
+.. csv-table:: Kiln Supported Clients
    :header: Execution Layer, Consensus Layer
 
    `Geth`, `Lighthouse`
@@ -193,7 +194,7 @@ This is the software included:
    `Besu`,`Nimbus`
    ` `, `Teku`
 
-Kintsugi tools
+Kiln tools
 
     * **eth2-val-tools** 
     * **ethereal** 
@@ -237,7 +238,7 @@ Once you choose which clients you want to run, check the following table in orde
 to manage the correct services:
 
 .. note::
-  All config files are located in the **/etc/ethereum/kintsugi** directory.
+  All config files are located in the **/etc/ethereum/kiln** directory.
 
 .. csv-table:: KINTSUGI SUPPORTED CLIENTS
   :header: Execution Layer, Consensus Layer, Services, Config Files
@@ -295,7 +296,7 @@ to manage the correct services:
 .. note::
   :guilabel:`Besu` needs a little set up before starting it:
   Edit the config file (depending on the CL, for example: 
-  ``/etc/ethereum/kintsugi/besu-lh.conf`` and replace the `$COINBASE` 
+  ``/etc/ethereum/kiln/besu-lh.conf`` and replace the `$COINBASE` 
   variable from the ``--miner-coinbase`` flag with your Metamask address.
 
 Enabling a Validator
@@ -306,10 +307,10 @@ First of all, make sure the **Consensus Layer and Execution Layer** are in sync.
 Deposit and Keys generation
 ---------------------------
 
-Get some **Kintsugi ETH** (fake ETH) from the public faucet, your **ETH address** and your 
+Get some **Kiln ETH** (fake ETH) from the public faucet, your **ETH address** and your 
 **address private key**. Please, check `Remy Roy's`_ guide to do so (only this part).
 
-.. _Remy Roy's: https://github.com/remyroy/ethstaker/blob/main/merge-devnet.md#trying-the-kintsugi-testnet-and-performing-transactions
+.. _Remy Roy's: https://github.com/remyroy/ethstaker/blob/main/merge-devnet.md#trying-the-kiln-testnet-and-performing-transactions
 
 Once you have **Metamask** configured and received 32 ETH from the public faucet, run twice the 
 following command in order to get your Validator keys and validator Withdrawl mnemonics:
@@ -327,7 +328,7 @@ Use your favorite editor (vim, for instance):
 
 .. prompt:: bash $
 
-  sudo vim /etc/ethereum/kintsugi/secrets.env
+  sudo vim /etc/ethereum/kiln/secrets.env
 
 Fill the following variables in (inside the quotation marks):
 
@@ -341,7 +342,7 @@ Fill the following variables in (inside the quotation marks):
 
 Save the changes and exit.
 
-Now, we need to run the **`devnet_deposits.sh`** script to make the deposit in the Kintsugi 
+Now, we need to run the **`devnet_deposits.sh`** script to make the deposit in the Kiln 
 staking contract and generate the keys for the validator:
 
 .. prompt:: bash $
@@ -371,13 +372,13 @@ Lighthouse
 ~~~~~~~~~~
 
 First, you need to write down the **Beacon Chain data directory**. For instance, if you started :guilabel:`Geth` with :guilabel:`Lighthouse`, 
-the data directory will be ``/home/ethereum/.lh-geth/kintsugi/testnet-lh``
+the data directory will be ``/home/ethereum/.lh-geth/kiln/testnet-lh``
 
 Import the validator keys (we will suppose you've been running :guilabel:`Geth`):
 
 .. prompt:: bash $
 
-  lighthouse-ks account validator import --directory=/home/ethereum/assigned_data/keys --datadir=/home/ethereum/.lh-geth/kintsugi/testnet-lh
+  lighthouse-ks account validator import --directory=/home/ethereum/assigned_data/keys --datadir=/home/ethereum/.lh-geth/kiln/testnet-lh
 
 Paste the **keystore private password** (the one from /home/ethereum/assigned_data/secrets/<pubkey>)
 
@@ -395,7 +396,7 @@ Put this password in the wallet file as follows:
 
 .. prompt:: bash $
 
-  sudo bash -c "echo $PRYSM_PASSWD > /etc/ethereum/kintsugi/prysm-wallet-password.txt"
+  sudo bash -c "echo $PRYSM_PASSWD > /etc/ethereum/kiln/prysm-wallet-password.txt"
   
 Replace `$PRYSM_PASSWD` variable for your password.
 
@@ -414,7 +415,7 @@ the :guilabel:`Nimbus` account:
 
 .. prompt:: bash $
 
-  nimbus_beacon_node-ks deposits import /home/ethereum/assigned_data/keys --data-dir=/home/ethereum/.nim-besu/kintsugi/testnet-nim
+  nimbus_beacon_node-ks deposits import /home/ethereum/assigned_data/keys --data-dir=/home/ethereum/.nim-besu/kiln/testnet-nim
 
 Paste the keystore private password (the one from `/home/ethereum/assigned_data/secrets/<pubkey>`).
 
@@ -434,7 +435,7 @@ Write this down and edit the Teku+Geth config file (with vim, for instance):
 
 .. prompt:: bash $
 
-  sudo vim /etc/ethereum/kintsugi/teku-geth.conf
+  sudo vim /etc/ethereum/kiln/teku-geth.conf
 
 And replace `{**teku-key-file**}` and `{**teku-secret-file**}`** placeholders with this value.
 
@@ -444,7 +445,7 @@ You should have something like this:
 
 .. prompt:: bash $
 
-  ARGS='--data-path /home/ethereum/.teku-geth/kintsugi/datadir-teku --network kintsugi --Xee-endpoint http://localhost:8545 --validator-keys=/home/ethereum/assigned_data/teku-keys/0x811becb8b9bbca53a0fc8fc5b71690e813e9f6defac4b08e2131f1e27b1875d913d4968ce40bb1d66791ce077805944c.json:/home/ethereum/assigned_data/teku-secrets/0x811becb8b9bbca53a0fc8fc5b71690e813e9f6defac4b08e2131f1e27b1875d913d4968ce40bb1d66791ce077805944c.txt --Xvalidators-proposer-default-fee-recipient 0x22898bd71D42aE90AaE78dF2ED8db34F2aE4958c'
+  ARGS='--data-path /home/ethereum/.teku-geth/kiln/datadir-teku --network kiln --Xee-endpoint http://localhost:8545 --validator-keys=/home/ethereum/assigned_data/teku-keys/0x811becb8b9bbca53a0fc8fc5b71690e813e9f6defac4b08e2131f1e27b1875d913d4968ce40bb1d66791ce077805944c.json:/home/ethereum/assigned_data/teku-secrets/0x811becb8b9bbca53a0fc8fc5b71690e813e9f6defac4b08e2131f1e27b1875d913d4968ce40bb1d66791ce077805944c.txt --Xvalidators-proposer-default-fee-recipient 0x22898bd71D42aE90AaE78dF2ED8db34F2aE4958c'
 
 All set, start :guilabel:`Teku` (for instance, assuming :guilabel:`Geth` as EL):
 
