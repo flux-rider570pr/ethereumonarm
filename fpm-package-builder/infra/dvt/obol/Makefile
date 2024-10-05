@@ -6,7 +6,7 @@ SHELL := /bin/bash
 #CHARON_VERSION := $(shell date +"%y%m%d")
 CHARON_VERSION := $(shell curl -s "https://api.github.com/repos/ObolNetwork/charon/releases/latest" | jq -r '.tag_name' | tr -d "v")
 PKG_RELEASE := 0
-PKG_NAME := obol-charon
+PKG_NAME := dvt-obol
 
 PKG_DESCRIPTION := "Obol DVT client"
 PKG_MAINTAINER := "Diego Losada <dlosada@ethereumonarm.com>"
